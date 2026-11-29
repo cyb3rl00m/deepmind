@@ -1,0 +1,112 @@
+<!--
+  Representative mock of the ChatGPT chat DOM (structure modelled on the
+  live site: conversation turns as <article data-testid="conversation-turn-N">,
+  [data-message-author-role] with data-message-id, ".markdown" answer bodies,
+  code blocks whose header (language label + "Copy code") sits INSIDE the
+  <pre>, a ProseMirror contenteditable #prompt-textarea in the composer form
+  with a hidden fallback <textarea>, and a hidden file input).
+  Utility class names are illustrative; the integration layer must not
+  depend on them.
+-->
+<div class="flex h-full">
+  <nav class="sidebar"><a href="/c/old-chat">Old chat</a></nav>
+  <main class="relative h-full w-full">
+    <div class="conversation-scroll" style="overflow-y: auto; height: 600px">
+      <div class="turns">
+        <article data-testid="conversation-turn-1" class="w-full">
+          <div data-message-author-role="user" data-message-id="u-1">
+            <div class="file-tile"><div class="truncate font-semibold">GitHub Mode.md</div><div class="truncate">File</div></div>
+            <div class="whitespace-pre-wrap">[DEEPMIND GITHUB MODE ACTIVATION]
+Read the attached file "GitHub Mode.md" completely.</div>
+          </div>
+        </article>
+        <article data-testid="conversation-turn-2" class="w-full">
+          <div data-message-author-role="assistant" data-message-id="a-1" data-message-model-slug="gpt-5">
+            <div class="flex w-full flex-col">
+              <div class="markdown prose dark:prose-invert w-full break-words">
+                <p><code>&lt;&lt;&lt;DEEPMIND:MODE:ACTIVE&gt;&gt;&gt;</code></p>
+                <p>GitHub Mode and DEEPMIND-PROTOCOL/1 are active. What do you want to build?</p>
+              </div>
+            </div>
+          </div>
+          <div class="turn-actions"><button aria-label="Copy"><svg></svg></button><button aria-label="Good response"><svg></svg></button></div>
+        </article>
+        <article data-testid="conversation-turn-3" class="w-full">
+          <div data-message-author-role="user" data-message-id="u-2"><div class="whitespace-pre-wrap">Build a hello world TypeScript project</div></div>
+        </article>
+        <article data-testid="conversation-turn-4" class="w-full">
+          <div data-message-author-role="assistant" data-message-id="a-2" data-message-model-slug="gpt-5">
+            <div class="flex w-full flex-col">
+              <div class="markdown prose dark:prose-invert w-full break-words">
+                <p>Here is the <strong>complete</strong> project.</p>
+                <pre class="overflow-visible!"><div class="contain-inline-size rounded-md border relative"><div class="flex items-center text-xs justify-between h-9 select-none rounded-t-[5px]">deepmind</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><button class="flex gap-1 items-center" aria-label="Copy"><svg></svg>Copy code</button></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-deepmind"><span>&lt;&lt;&lt;DEEPMIND:TREE:START&gt;&gt;&gt;
+HelloTS/
+├── package.json
+├── README.md
+└── src/
+    └── main.ts
+&lt;&lt;&lt;DEEPMIND:TREE:END&gt;&gt;&gt;
+</span></code></div></div></pre>
+                <pre class="overflow-visible!"><div class="contain-inline-size rounded-md border relative"><div class="flex items-center text-xs justify-between h-9 select-none rounded-t-[5px]">deepmind</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><button class="flex gap-1 items-center" aria-label="Copy"><svg></svg>Copy code</button></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-deepmind">&lt;&lt;&lt;DEEPMIND:FILE:START&gt;&gt;&gt;
+PATH: package.json
+TYPE: JSON
+&lt;&lt;&lt;DEEPMIND:CONTENT:START&gt;&gt;&gt;
+{
+  "name": "hello-ts",
+  "version": "1.0.0",
+  "scripts": { "start": "tsx src/main.ts" }
+}
+&lt;&lt;&lt;DEEPMIND:CONTENT:END&gt;&gt;&gt;
+&lt;&lt;&lt;DEEPMIND:FILE:END&gt;&gt;&gt;
+</code></div></div></pre>
+                <pre class="overflow-visible!"><div class="contain-inline-size rounded-md border relative"><div class="flex items-center text-xs justify-between h-9 select-none rounded-t-[5px]">deepmind</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><button class="flex gap-1 items-center" aria-label="Copy"><svg></svg>Copy code</button></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-deepmind">&lt;&lt;&lt;DEEPMIND:FILE:START&gt;&gt;&gt;
+PATH: README.md
+TYPE: Markdown
+&lt;&lt;&lt;DEEPMIND:CONTENT:START&gt;&gt;&gt;
+# HelloTS
+
+```bash
+npm start
+```
+&lt;&lt;&lt;DEEPMIND:CONTENT:END&gt;&gt;&gt;
+&lt;&lt;&lt;DEEPMIND:FILE:END&gt;&gt;&gt;
+</code></div></div></pre>
+                <p>And the entry point:</p>
+                <pre class="overflow-visible!"><div class="contain-inline-size rounded-md border relative"><div class="flex items-center text-xs justify-between h-9 select-none rounded-t-[5px]">deepmind</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><button class="flex gap-1 items-center" aria-label="Copy"><svg></svg>Copy code</button></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-deepmind"><span class="hljs-meta">&lt;&lt;&lt;DEEPMIND:FILE:START&gt;&gt;&gt;</span>
+PATH: src/main.ts
+TYPE: TypeScript
+&lt;&lt;&lt;DEEPMIND:CONTENT:START&gt;&gt;&gt;
+<span class="hljs-keyword">const</span> greet = (<span class="hljs-params">name: <span class="hljs-built_in">string</span></span>) =&gt; <span class="hljs-string">`Hello, <span class="hljs-subst">${name}</span>!`</span>;
+<span class="hljs-variable">console</span>.<span class="hljs-title">log</span>(greet(<span class="hljs-string">"World"</span>));
+&lt;&lt;&lt;DEEPMIND:CONTENT:END&gt;&gt;&gt;
+&lt;&lt;&lt;DEEPMIND:FILE:END&gt;&gt;&gt;
+</code></div></div></pre>
+                <pre class="overflow-visible!"><div class="contain-inline-size rounded-md border relative"><div class="flex items-center text-xs justify-between h-9 select-none rounded-t-[5px]">deepmind</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><button class="flex gap-1 items-center" aria-label="Copy"><svg></svg>Copy code</button></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-deepmind">&lt;&lt;&lt;DEEPMIND:STATUS:START&gt;&gt;&gt;
+STATE: COMPLETE
+FILES_IN_THIS_RESPONSE: 3
+REMAINING: none
+&lt;&lt;&lt;DEEPMIND:STATUS:END&gt;&gt;&gt;
+</code></div></div></pre>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="composer-area">
+      <form class="w-full" data-type="unified-composer">
+        <div class="attachments"></div>
+        <div class="flex items-end">
+          <button type="button" data-testid="composer-plus-btn" aria-label="Add files and more"><svg></svg></button>
+          <input type="file" multiple tabindex="-1" class="hidden" style="display: none" />
+          <textarea name="prompt-textarea" class="block h-10 w-full" style="display: none"></textarea>
+          <div id="prompt-textarea" contenteditable="true" translate="no" class="ProseMirror" role="textbox"><p data-placeholder="Ask anything" class="placeholder"><br /></p></div>
+          <div class="trailing">
+            <button type="button" aria-label="Dictate button"><svg></svg></button>
+            <span class="send-slot"></span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>

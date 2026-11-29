@@ -1,0 +1,110 @@
+<!--
+  Representative mock of the DeepSeek chat DOM (structure modelled on the
+  live site: ds-markdown answers, md-code-block wrappers with a banner,
+  reasoning blocks, a textarea composer with a hidden file input).
+  Class names are illustrative; the integration layer must not depend on
+  hashed class names.
+-->
+<div id="root">
+  <div class="sidebar"><a href="/a/chat/s/abc">Old chat</a></div>
+  <div class="chat-scroll" style="overflow-y: auto; height: 600px">
+    <div class="msg-list">
+      <div data-virtual-list-item-key="u1" class="user-row">
+        <div class="user-bubble">[DEEPMIND GITHUB MODE ACTIVATION]
+Read the attached file "GitHub Mode.md" completely.</div>
+        <div class="file-chip"><span>GitHub Mode.md</span><span>MD 12.1KB</span></div>
+      </div>
+      <div data-virtual-list-item-key="a1" class="assistant-row">
+        <div class="ds-markdown">
+          <p><code>&lt;&lt;&lt;DEEPMIND:MODE:ACTIVE&gt;&gt;&gt;</code></p>
+          <p>GitHub Mode and DEEPMIND-PROTOCOL/1 are active. What do you want to build?</p>
+        </div>
+      </div>
+      <div data-virtual-list-item-key="u2" class="user-row"><div class="user-bubble">Build a hello world TypeScript project</div></div>
+      <div data-virtual-list-item-key="a2" class="assistant-row">
+        <div class="ds-think-content">
+          <div class="ds-markdown"><p>Thinking: maybe output &lt;&lt;&lt;DEEPMIND:FILE:START&gt;&gt;&gt; for a fake file…</p></div>
+        </div>
+        <div class="ds-markdown">
+          <p>Here is the <strong>complete</strong> project.</p>
+          <div class="md-code-block">
+            <div class="md-code-block-banner-wrap"><div class="md-code-block-banner"><span class="lang">deepmind</span><div role="button">Copy</div><div role="button">Download</div></div></div>
+            <pre><span class="token">&lt;&lt;&lt;DEEPMIND:TREE:START&gt;&gt;&gt;</span>
+HelloTS/
+├── package.json
+├── README.md
+└── src/
+    └── main.ts
+&lt;&lt;&lt;DEEPMIND:TREE:END&gt;&gt;&gt;
+</pre>
+          </div>
+          <div class="md-code-block">
+            <div class="md-code-block-banner-wrap"><div class="md-code-block-banner"><span class="lang">deepmind</span><div role="button">Copy</div></div></div>
+            <pre>&lt;&lt;&lt;DEEPMIND:FILE:START&gt;&gt;&gt;
+PATH: package.json
+TYPE: JSON
+&lt;&lt;&lt;DEEPMIND:CONTENT:START&gt;&gt;&gt;
+{
+  "name": "hello-ts",
+  "version": "1.0.0",
+  "scripts": { "start": "tsx src/main.ts" }
+}
+&lt;&lt;&lt;DEEPMIND:CONTENT:END&gt;&gt;&gt;
+&lt;&lt;&lt;DEEPMIND:FILE:END&gt;&gt;&gt;
+</pre>
+          </div>
+          <div class="md-code-block">
+            <div class="md-code-block-banner-wrap"><div class="md-code-block-banner"><span class="lang">deepmind</span></div></div>
+            <pre>&lt;&lt;&lt;DEEPMIND:FILE:START&gt;&gt;&gt;
+PATH: README.md
+TYPE: Markdown
+&lt;&lt;&lt;DEEPMIND:CONTENT:START&gt;&gt;&gt;
+# HelloTS
+
+```bash
+npm start
+```
+&lt;&lt;&lt;DEEPMIND:CONTENT:END&gt;&gt;&gt;
+&lt;&lt;&lt;DEEPMIND:FILE:END&gt;&gt;&gt;
+</pre>
+          </div>
+          <div class="md-code-block">
+            <div class="md-code-block-banner-wrap"><div class="md-code-block-banner"><span class="lang">deepmind</span></div></div>
+            <pre><span class="ln-gutter line-number">1</span>&lt;&lt;&lt;DEEPMIND:FILE:START&gt;&gt;&gt;
+PATH: src/main.ts
+TYPE: TypeScript
+&lt;&lt;&lt;DEEPMIND:CONTENT:START&gt;&gt;&gt;
+<span class="token keyword">const</span> greet = (name: <span class="token">string</span>) =&gt; `Hello, ${name}!`;
+console.log(greet("World"));
+&lt;&lt;&lt;DEEPMIND:CONTENT:END&gt;&gt;&gt;
+&lt;&lt;&lt;DEEPMIND:FILE:END&gt;&gt;&gt;
+</pre>
+          </div>
+          <div class="md-code-block">
+            <div class="md-code-block-banner-wrap"><div class="md-code-block-banner"><span class="lang">deepmind</span></div></div>
+            <pre>&lt;&lt;&lt;DEEPMIND:STATUS:START&gt;&gt;&gt;
+PROJECT: HelloTS
+MESSAGE: 1
+STATE: COMPLETE
+FILES_REMAINING: none
+&lt;&lt;&lt;DEEPMIND:STATUS:END&gt;&gt;&gt;
+</pre>
+          </div>
+          <p>Run <code>npm start</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="composer-area">
+    <div class="input-box">
+      <div class="chips"></div>
+      <textarea id="chat-input" placeholder="Message DeepSeek"></textarea>
+      <div class="toolbar">
+        <div role="button" class="toggle">DeepThink</div>
+        <div role="button" class="toggle">Search</div>
+        <div role="button" class="attach"><svg viewBox="0 0 1 1"></svg><input type="file" accept=".md,.txt,.pdf,.py,.ts" multiple style="display:none" /></div>
+        <div role="button" class="send" aria-disabled="true"><svg viewBox="0 0 1 1"></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
